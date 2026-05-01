@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #7B3F00;
+  --primary-dark: #5A2D00;
+  --accent: #D4A574;
+  --accent-light: #F4E4D0;
+  --cream: #FAF3E7;
+  --paper: #FFFCF7;
+  --ink: #2C1810;
+  --muted: #8B7355;
+  --success: #2D6A4F;
+}
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, Cambria, serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212, 165, 116, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(123, 63, 0, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-wrap {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 20px 16px 60px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 720px) {
+  .app-wrap {
+    padding: 32px 24px 80px;
+  }
+}
+
+/* Botoes/inputs reutilizados */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(123, 63, 0, 0.15);
+  transition: transform 0.15s, opacity 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled {
+  background: var(--accent-light);
+  color: var(--muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-danger {
+  background: #b00020;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.input-base {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--accent-light);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--cream);
+  transition: border-color 0.2s;
+}
+.input-base:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.card {
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(123, 63, 0, 0.08);
+}
