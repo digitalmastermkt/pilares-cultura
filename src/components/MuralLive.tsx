@@ -1,9 +1,10 @@
 "use client";
 
 // Mural realtime via Supabase. Reload total a cada evento (volume baixo justifica simplicidade).
+// Layout pensado para projeção em telão: fontes grandes, contraste alto.
 
 import { useEffect, useState } from "react";
-import { PILARES, pilarById } from "@/lib/pilares";
+import { pilarById } from "@/lib/pilares";
 import { supabasePublic } from "@/lib/supabase";
 
 type Turma = {
@@ -148,22 +149,29 @@ export default function MuralLive({ turma }: { turma: Turma }) {
   const nomeMap = new Map(snap.participantes.map((p) => [p.id, p.nome]));
 
   return (
-    <main className="app-wrap">
-      <header className="text-center mb-7 pb-5 border-b-2 border-accent">
-        <div className="text-[11px] tracking-[3px] uppercase text-accent font-bold mb-2">
-          {turma.cliente_nome}
+    <main className="app-wrap-wide">
+      {/* Header com indicador AO VIVO */}
+      <header className="flex items-start justify-between gap-4 mb-8 pb-6 border-b border-ink-700">
+        <div className="text-left">
+          <div className="overline mb-2 text-teal-500">
+            {turma.cliente_nome}
+          </div>
+          <h1 className="font-heading text-3xl sm:text-4xl xl:text-5xl text-paper-50 leading-tight mb-1">
+            Mural ao vivo
+          </h1>
+          <div className="text-sm text-paper-400">
+            Pilares + Cultura · atualizando em tempo real
+            {turma.encerrada && " · TURMA ENCERRADA"}
+          </div>
         </div>
-        <h1 className="text-2xl sm:text-3xl text-primary font-bold leading-tight mb-1">
-          Mural ao vivo
-        </h1>
-        <div className="text-sm text-muted italic">
-          Pilares + Cultura · atualizando em tempo real
-          {turma.encerrada && " · TURMA ENCERRADA"}
+        <div className="flex items-center gap-2 mt-1 flex-shrink-0">
+          <span className="live-dot"></span>
+          <span className="overline text-teal-300">Ao vivo</span>
         </div>
       </header>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         <Stat num={peopleCount} label="Pessoas" />
         <Stat num={commitsCount} label="Compromissos" />
         <Stat num={mediaGeral} label="Média geral" />
@@ -216,29 +224,43 @@ export default function MuralLive({ turma }: { turma: Turma }) {
         )}
       </Section>
 
-      {/* Lista compromissos */}
+      {/* Lista compromissos — grid 1/2/3 colunas conforme viewport */}
       <Section title="Compromissos da equipe">
         {snap.compromissos.length === 0 ? (
           <Empty>Os compromissos aparecem aqui em tempo real.</Empty>
         ) : (
-          <div>
-            {snap.compromissos.map((c) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            {snap.compromissos.map((c, idx) => {
               const pilar = pilarById(c.pilar_id);
               const nome = nomeMap.get(c.participante_id) || "Participante";
+              const isMostRecent = idx === 0;
               return (
                 <div
                   key={c.id}
-                  className="card p-3.5 mb-2.5 border-l-4 border-accent animate-slide-in"
+                  className={`card card-accent p-4 sm:p-5 animate-slide-up ${
+                    isMostRecent ? "ring-1 ring-teal-500/40" : ""
+                  }`}
                 >
-                  {!turma.mural_anonimo && (
-                    <div className="font-bold text-primary text-[15px] mb-1">
-                      {nome.split(" ")[0]}
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    {!turma.mural_anonimo ? (
+                      <div className="font-medium text-paper-50 text-sm">
+                        {nome.split(" ")[0]}
+                      </div>
+                    ) : (
+                      <div className="text-xs text-paper-400">Anônimo</div>
+                    )}
+                    <span className="pill flex-shrink-0">
+                      Pilar {pilar?.id}
+                    </span>
+                  </div>
+                  <div className="text-paper-50 text-base sm:text-[17px] xl:text-xl leading-relaxed">
+                    {c.acao}
+                  </div>
+                  {pilar && (
+                    <div className="text-xs text-paper-400 mt-3">
+                      {pilar.nome}
                     </div>
                   )}
-                  <span className="inline-block bg-accent-light text-primary text-[11px] font-bold uppercase tracking-wider rounded-xl px-2.5 py-0.5 mb-2">
-                    Pilar {pilar?.id} · {pilar?.nome}
-                  </span>
-                  <div className="text-ink text-sm leading-relaxed">{c.acao}</div>
                 </div>
               );
             })}
@@ -247,7 +269,7 @@ export default function MuralLive({ turma }: { turma: Turma }) {
       </Section>
 
       {loading && (
-        <div className="text-center text-muted italic mt-6 text-sm">
+        <div className="text-center text-paper-400 italic mt-6 text-sm">
           Carregando...
         </div>
       )}
@@ -257,11 +279,11 @@ export default function MuralLive({ turma }: { turma: Turma }) {
 
 function Stat({ num, label }: { num: number | string; label: string }) {
   return (
-    <div className="card p-3.5 text-center">
-      <div className="text-2xl sm:text-3xl font-bold text-primary leading-none">
+    <div className="card p-4 text-center">
+      <div className="font-heading text-3xl sm:text-4xl text-teal-500 leading-none">
         {num}
       </div>
-      <div className="text-[11px] text-muted uppercase tracking-wider mt-1">
+      <div className="overline mt-2">
         {label}
       </div>
     </div>
@@ -276,8 +298,8 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mb-6">
-      <h3 className="text-sm text-primary uppercase tracking-wider font-bold mb-3 pb-1.5 border-b border-accent-light">
+    <div className="mb-8">
+      <h3 className="overline mb-4 pb-2 border-b border-ink-700">
         {title}
       </h3>
       {children}
@@ -287,7 +309,7 @@ function Section({
 
 function Empty({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-center py-7 px-5 text-muted italic">{children}</div>
+    <div className="text-center py-8 px-5 text-paper-400 italic">{children}</div>
   );
 }
 
@@ -297,23 +319,20 @@ function RankingList({
   rows: { label: string; valueText: string; fillPct: number }[];
 }) {
   return (
-    <div className="card p-3.5">
+    <div className="card p-4">
       {rows.map((r, i) => (
         <div
           key={i}
-          className="flex items-center gap-2.5 py-2 border-b border-accent-light last:border-b-0"
+          className="flex items-center gap-3 py-2.5 border-b border-ink-700 last:border-b-0"
         >
-          <div className="flex-1 text-[13px] text-ink font-bold">{r.label}</div>
-          <div className="flex-[2] h-2 bg-accent-light rounded overflow-hidden">
+          <div className="flex-1 text-sm text-paper-50 font-medium">{r.label}</div>
+          <div className="flex-[2] h-2 bg-ink-700 rounded-full overflow-hidden">
             <div
-              className="h-full rounded transition-all"
-              style={{
-                width: `${r.fillPct}%`,
-                background: "linear-gradient(90deg, #D4A574, #7B3F00)",
-              }}
+              className="h-full bg-teal-500 rounded-full transition-all duration-500 ease-out"
+              style={{ width: `${r.fillPct}%` }}
             />
           </div>
-          <div className="text-xs text-muted font-bold min-w-[28px] text-right">
+          <div className="text-sm text-teal-500 font-semibold min-w-[36px] text-right">
             {r.valueText}
           </div>
         </div>

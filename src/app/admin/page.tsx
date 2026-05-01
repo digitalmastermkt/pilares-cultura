@@ -7,18 +7,18 @@ export default function AdminLoginPage() {
   if (isAdminAuthenticated()) redirect("/admin/turmas");
   return (
     <main className="app-wrap">
-      <header className="text-center mb-7 pb-5 border-b-2 border-accent">
-        <div className="text-[11px] tracking-[3px] uppercase text-accent font-bold mb-2">
-          ÁREA RESTRITA
+      <header className="text-center mb-8 pb-6 border-b border-ink-700">
+        <div className="overline mb-3 text-teal-500">
+          Área restrita
         </div>
-        <h1 className="text-2xl text-primary font-bold leading-tight mb-1">
+        <h1 className="font-heading text-2xl sm:text-3xl text-paper-50 leading-tight mb-1">
           Pilares + Cultura
         </h1>
-        <div className="text-sm text-muted italic">Painel do palestrante</div>
+        <div className="text-sm text-paper-400">Painel do palestrante</div>
       </header>
 
       <div className="card p-6 max-w-md mx-auto">
-        <h2 className="text-lg text-primary font-bold mb-4">Entrar</h2>
+        <h2 className="font-heading text-lg text-paper-50 mb-4">Entrar</h2>
         <LoginForm />
       </div>
     </main>

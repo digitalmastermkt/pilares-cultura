@@ -4,7 +4,7 @@
 // Salva via API rota /api/participantes (server-side com service_role,
 // para evitar exigir muitas policies anon de update/upsert).
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PILARES, pilarById } from "@/lib/pilares";
 import { maskPhone, isValidPhone, unmaskPhone } from "@/lib/phone";
 
@@ -42,8 +42,8 @@ export default function ParticipanteApp({ turma }: { turma: Turma }) {
       <main className="app-wrap">
         <Header turma={turma} />
         <div className="card p-8 text-center">
-          <h2 className="text-2xl text-primary font-bold mb-3">Esta turma foi encerrada</h2>
-          <p className="text-muted">
+          <h2 className="font-heading text-2xl text-paper-50 mb-3">Esta turma foi encerrada</h2>
+          <p className="text-paper-400 leading-relaxed">
             Os participantes desta turma não estão mais sendo cadastrados.
           </p>
         </div>
@@ -197,14 +197,14 @@ export default function ParticipanteApp({ turma }: { turma: Turma }) {
 // ============== HEADER ==============
 function Header({ turma }: { turma: Turma }) {
   return (
-    <header className="text-center mb-7 pb-5 border-b-2 border-accent">
-      <div className="text-[11px] tracking-[3px] uppercase text-accent font-bold mb-2">
+    <header className="text-center mb-8 pb-6 border-b border-ink-700">
+      <div className="overline mb-3 text-teal-500">
         {turma.cliente_nome}
       </div>
-      <h1 className="text-2xl sm:text-3xl text-primary font-bold leading-tight mb-1">
+      <h1 className="font-heading text-2xl sm:text-3xl text-paper-50 leading-tight mb-1">
         Pilares + Cultura
       </h1>
-      <div className="text-sm text-muted italic">
+      <div className="text-sm text-paper-400">
         Sessão de Aplicação · Master Point Cursos
       </div>
     </header>
@@ -223,19 +223,22 @@ function Tela1Cadastro(props: {
 }) {
   return (
     <section className="animate-fade-in">
-      <div className="card p-5 mb-5 border-l-4 border-accent">
-        <h2 className="text-xl text-primary font-bold mb-2">Identifique-se</h2>
-        <p className="text-base text-ink mb-2">
-          Antes de começar, deixe seu <strong className="text-primary">nome</strong> e{" "}
-          <strong className="text-primary">telefone</strong>.
+      <div className="card card-accent p-5 mb-5">
+        <h2 className="font-heading text-xl text-paper-50 mb-2">
+          Identifique-se
+        </h2>
+        <p className="text-base text-paper-50 mb-2 leading-relaxed">
+          Antes de começar, deixe seu{" "}
+          <span className="text-teal-500 font-medium">nome</span> e{" "}
+          <span className="text-teal-500 font-medium">telefone</span>.
         </p>
-        <p className="text-sm text-muted italic">
+        <p className="text-sm text-paper-400 leading-relaxed">
           Seu telefone não aparece no mural. Serve só para você reabrir seu diagnóstico.
         </p>
       </div>
 
       <div className="card p-4 mb-4">
-        <label className="block text-xs text-muted mb-2 uppercase tracking-wider font-bold">
+        <label className="block text-xs text-paper-400 mb-2 font-medium">
           Seu nome completo
         </label>
         <input
@@ -245,19 +248,19 @@ function Tela1Cadastro(props: {
           maxLength={60}
           value={props.nome}
           onChange={(e) => props.setNome(e.target.value)}
-          autoComplete="name"
+          autoComplete="given-name"
         />
       </div>
 
       <div className="card p-4 mb-4">
-        <label className="block text-xs text-muted mb-2 uppercase tracking-wider font-bold">
+        <label className="block text-xs text-paper-400 mb-2 font-medium">
           Telefone (com DDD)
         </label>
         <input
           type="tel"
           className="input-base"
           placeholder="(11) 99999-9999"
-          inputMode="numeric"
+          inputMode="tel"
           value={props.telefone}
           onChange={(e) => props.setTelefone(e.target.value)}
           autoComplete="tel"
@@ -266,7 +269,7 @@ function Tela1Cadastro(props: {
 
       {props.erro && <ErroBox msg={props.erro} />}
 
-      <div className="text-center mt-6">
+      <div className="mt-6">
         <button
           className="btn-primary"
           disabled={props.loading}
@@ -293,30 +296,27 @@ function Tela2Diagnostico(props: {
 
   return (
     <section className="animate-fade-in">
-      <div className="card p-5 mb-5 border-l-4 border-accent">
-        <h2 className="text-xl text-primary font-bold mb-2">
+      <div className="card card-accent p-5 mb-5">
+        <h2 className="font-heading text-xl text-paper-50 mb-2">
           Olá, {props.nome.split(" ")[0]}. Como você está em cada pilar?
         </h2>
-        <p className="text-base text-ink mb-2">
+        <p className="text-base text-paper-50 mb-2 leading-relaxed">
           Para cada um dos 10 pilares, marque{" "}
-          <strong className="text-primary">onde você está hoje</strong>: 1 = mal, 5 = sou referência.
+          <span className="text-teal-500 font-medium">onde você está hoje</span>: 1 = mal, 5 = sou referência.
         </p>
-        <p className="text-sm text-muted italic">
+        <p className="text-sm text-paper-400 leading-relaxed">
           Não tem resposta certa. Só tem resposta sincera. Esse diagnóstico é seu.
         </p>
       </div>
 
-      <div className="sticky top-0 z-10 bg-cream py-3 -mx-4 px-4 mb-4 border-b border-accent-light">
-        <div className="h-1.5 bg-accent-light rounded overflow-hidden">
+      <div className="sticky top-0 z-10 -mx-4 px-4 py-3 mb-4 bg-ink-950/95 backdrop-blur border-b border-ink-700">
+        <div className="h-1.5 bg-ink-700 rounded-full overflow-hidden">
           <div
-            className="h-full transition-all"
-            style={{
-              width: `${pct}%`,
-              background: "linear-gradient(90deg, #D4A574, #7B3F00)",
-            }}
+            className="h-full bg-teal-500 transition-all duration-300 ease-out"
+            style={{ width: `${pct}%` }}
           />
         </div>
-        <div className="text-xs text-muted mt-1.5 text-center font-bold uppercase tracking-wider">
+        <div className="text-xs text-paper-400 mt-2 text-center font-medium">
           {respondidos} de 10 respondidos
         </div>
       </div>
@@ -327,19 +327,19 @@ function Tela2Diagnostico(props: {
           return (
             <div
               key={pl.id}
-              className={`card p-4 mb-3.5 ${
-                nota ? "border-l-4 border-success" : ""
+              className={`card p-4 mb-3 transition-colors ${
+                nota ? "card-success" : ""
               }`}
             >
-              <div className="flex items-start gap-3 mb-3.5">
-                <div className="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+              <div className="flex items-start gap-3 mb-4">
+                <div className="bg-teal-500 text-ink-950 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
                   {pl.id}
                 </div>
                 <div className="flex-1">
-                  <div className="font-bold text-primary text-[15px] mb-0.5">
+                  <div className="font-medium text-paper-50 text-[15px] mb-0.5">
                     {pl.nome}
                   </div>
-                  <div className="text-xs text-muted italic leading-snug">
+                  <div className="text-xs text-paper-400 leading-snug">
                     {pl.desc}
                   </div>
                 </div>
@@ -352,10 +352,10 @@ function Tela2Diagnostico(props: {
                       key={n}
                       onClick={() => props.setDiag({ ...props.diag, [pl.id]: n })}
                       className={[
-                        "flex-1 aspect-square rounded-lg font-bold text-lg border-2 transition-all",
+                        "flex-1 aspect-square rounded-lg font-semibold text-lg border transition-all duration-200",
                         sel
-                          ? "bg-primary text-white border-primary shadow-strong"
-                          : "bg-cream text-muted border-accent-light",
+                          ? "bg-teal-500 text-ink-950 border-teal-500"
+                          : "bg-ink-950 text-paper-400 border-ink-700 hover:border-paper-400",
                       ].join(" ")}
                       aria-label={`Pilar ${pl.id} nota ${n}`}
                     >
@@ -364,7 +364,7 @@ function Tela2Diagnostico(props: {
                   );
                 })}
               </div>
-              <div className="flex justify-between text-[10px] text-muted mt-1.5 uppercase tracking-wider">
+              <div className="flex justify-between text-[10px] text-paper-400 mt-2 uppercase tracking-wider">
                 <span>Mal</span>
                 <span>Referência</span>
               </div>
@@ -375,7 +375,7 @@ function Tela2Diagnostico(props: {
 
       {props.erro && <ErroBox msg={props.erro} />}
 
-      <div className="text-center mt-6">
+      <div className="mt-6">
         <button
           className="btn-primary"
           disabled={props.loading || respondidos !== 10}
@@ -405,20 +405,20 @@ function Tela3Compromisso(props: {
   return (
     <section className="animate-fade-in">
       <div className="card p-5 mb-5">
-        <h2 className="text-primary text-lg font-bold mb-1.5">
+        <h2 className="font-heading text-xl text-paper-50 mb-2">
           Meu compromisso das próximas 4 semanas
         </h2>
-        <p className="text-muted text-sm italic mb-5">
+        <p className="text-paper-400 text-sm mb-5 leading-relaxed">
           Escolha um pilar e escreva uma ação concreta.
         </p>
 
-        <label className="block text-xs text-primary font-bold uppercase tracking-wider mb-2">
+        <label className="overline block mb-2">
           1. Qual pilar você vai focar?
         </label>
-        <p className="text-xs text-muted italic mb-3">
+        <p className="text-xs text-paper-400 mb-3 leading-relaxed">
           Escolha apenas um. O que mais vai impactar seu trabalho.
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
           {PILARES.map((pl) => {
             const sel = props.pilarEscolhido === pl.id;
             return (
@@ -426,22 +426,25 @@ function Tela3Compromisso(props: {
                 key={pl.id}
                 onClick={() => props.setPilarEscolhido(pl.id)}
                 className={[
-                  "text-left text-sm py-2.5 px-3 rounded-lg border-2 transition-all",
+                  "text-left text-sm py-3 px-3 rounded-lg border transition-all duration-200",
                   sel
-                    ? "bg-primary text-white border-primary"
-                    : "bg-cream text-ink border-accent-light",
+                    ? "bg-teal-500/10 text-paper-50 border-teal-500"
+                    : "bg-ink-950 text-paper-50 border-ink-700 hover:border-paper-400",
                 ].join(" ")}
               >
-                <strong>{pl.id}.</strong> {pl.nome}
+                <span className={sel ? "text-teal-500 font-semibold" : "text-paper-400 font-semibold"}>
+                  {pl.id}.
+                </span>{" "}
+                {pl.nome}
               </button>
             );
           })}
         </div>
 
-        <label className="block text-xs text-primary font-bold uppercase tracking-wider mb-2">
+        <label className="overline block mb-2">
           2. Qual ação concreta?
         </label>
-        <p className="text-xs text-muted italic mb-3">
+        <p className="text-xs text-paper-400 mb-3 leading-relaxed">
           Não vale &ldquo;ser melhor&rdquo;. Tem que ser específico — o que você VAI fazer.
         </p>
         <textarea
@@ -452,17 +455,17 @@ function Tela3Compromisso(props: {
           onChange={(e) => props.setAcao(e.target.value)}
         />
 
-        <div className="bg-accent-light text-ink text-sm rounded-lg p-3.5 mt-3">
-          <strong className="text-primary">Exemplos de ação concreta:</strong>
-          <ul className="list-none p-0 mt-1.5">
+        <div className="bg-ink-950 border border-ink-700 text-paper-50 text-sm rounded-xl p-4 mt-4">
+          <div className="overline mb-2 text-teal-500">Exemplos de ação concreta</div>
+          <ul className="list-none p-0 space-y-1.5">
             {[
               "Vou chegar 10 minutos antes todos os dias",
               "Vou tirar a primeira hora do dia sem celular",
               "Vou ajudar o colega quando vir ele apertado",
               "Vou perguntar como vai o cliente antes de cobrar",
             ].map((ex, i) => (
-              <li key={i} className="pl-3 relative mt-1">
-                <span className="absolute left-0 text-accent font-bold">→</span>
+              <li key={i} className="pl-4 relative text-paper-400">
+                <span className="absolute left-0 text-teal-500">→</span>
                 {ex}
               </li>
             ))}
@@ -472,7 +475,7 @@ function Tela3Compromisso(props: {
 
       {props.erro && <ErroBox msg={props.erro} />}
 
-      <div className="text-center mt-6">
+      <div className="mt-6">
         <button
           className="btn-primary"
           disabled={
@@ -509,72 +512,102 @@ function Tela4Resultado({
 
   return (
     <section className="animate-fade-in">
-      <div className="card p-5 mb-5 border-l-4 border-success">
-        <div className="text-[11px] tracking-[3px] uppercase text-success font-bold mb-2">
-          ✓ ENVIADO
+      {/* Hero celebrativo (sem confete) */}
+      <div className="text-center mb-8 mt-2">
+        <div className="overline mb-3 text-success-500">
+          ✓ Compromisso registrado
         </div>
-        <h2 className="text-2xl text-primary font-bold mb-2">
+        <h2 className="font-heading text-2xl sm:text-3xl text-paper-50 mb-2">
           Pronto, {nome.split(" ")[0]}.
         </h2>
-        <p className="text-ink">
+        <p className="text-paper-400 text-sm leading-relaxed max-w-sm mx-auto">
           Seu diagnóstico e compromisso foram registrados. Esta tela é{" "}
-          <strong className="text-primary">só para você</strong> — não vai aparecer no mural.
+          <span className="text-paper-50 font-medium">só para você</span> — não vai aparecer no mural.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
-        <div className="card p-3.5 text-center">
-          <div className="text-3xl font-bold text-primary leading-none">
+      {/* Pilar focado em destaque editorial */}
+      <div className="card p-6 mb-6 text-center">
+        <div className="overline mb-3 text-paper-400">Seu pilar em foco</div>
+        <div
+          className="font-display text-teal-500 leading-none"
+          style={{ fontSize: "96px" }}
+        >
+          {compPilar?.id}
+        </div>
+        <div className="font-heading text-xl text-paper-50 mt-3">
+          {compPilar?.nome}
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+        <div className="card p-4 text-center">
+          <div className="font-heading text-3xl text-teal-500 leading-none">
             {media.toFixed(1)}
           </div>
-          <div className="text-[11px] text-muted uppercase tracking-wider mt-1">
+          <div className="overline mt-2">
             Sua média
           </div>
         </div>
-        <div className="card p-3.5 text-center">
-          <div className="text-3xl font-bold text-primary leading-none">
+        <div className="card p-4 text-center">
+          <div className="font-heading text-3xl text-teal-500 leading-none">
             #{compPilar?.id}
           </div>
-          <div className="text-[11px] text-muted uppercase tracking-wider mt-1">
+          <div className="overline mt-2">
             Pilar focado
           </div>
         </div>
-        <div className="card p-3.5 text-center col-span-2 sm:col-span-1">
-          <div className="text-3xl font-bold text-primary leading-none">
+        <div className="card p-4 text-center col-span-2 sm:col-span-1">
+          <div className="font-heading text-3xl text-teal-500 leading-none">
             {notas.filter((n) => n.nota >= 4).length}
           </div>
-          <div className="text-[11px] text-muted uppercase tracking-wider mt-1">
-            Pilares fortes (4+)
+          <div className="overline mt-2">
+            Fortes (4+)
           </div>
         </div>
       </div>
 
+      {/* Compromisso em destaque (card-accent) */}
+      <div className="card card-accent p-5 mb-6">
+        <div className="overline mb-3 text-teal-500">
+          Seu compromisso
+        </div>
+        <div className="text-sm font-medium text-paper-400 mb-2">
+          Pilar {compPilar?.id} · {compPilar?.nome}
+        </div>
+        <p className="font-heading text-xl text-paper-50 leading-snug">
+          {resultado.compromisso.acao}
+        </p>
+      </div>
+
+      {/* Notas em todos os pilares */}
       <div className="card p-5 mb-5">
-        <h3 className="text-sm text-primary uppercase tracking-wider font-bold mb-3 pb-1.5 border-b border-accent-light">
+        <h3 className="overline mb-4 pb-2 border-b border-ink-700">
           Suas notas nos 10 pilares
         </h3>
-        <div className="space-y-2">
+        <div className="space-y-1">
           {notas.map(({ pilar, nota }) => (
             <div
               key={pilar.id}
-              className="flex items-center gap-3 py-1.5 border-b border-accent-light last:border-b-0"
+              className="flex items-center gap-3 py-2 border-b border-ink-700 last:border-b-0"
             >
-              <div className="bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs flex-shrink-0">
+              <div className="bg-ink-700 text-paper-50 w-6 h-6 rounded-full flex items-center justify-center font-semibold text-xs flex-shrink-0">
                 {pilar.id}
               </div>
-              <div className="flex-1 text-sm text-ink font-bold">{pilar.nome}</div>
+              <div className="flex-1 text-sm text-paper-50 font-medium">{pilar.nome}</div>
               <div className="flex gap-0.5">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <span
                     key={n}
                     className={[
                       "w-3 h-3 rounded-sm",
-                      n <= nota ? "bg-primary" : "bg-accent-light",
+                      n <= nota ? "bg-teal-500" : "bg-ink-700",
                     ].join(" ")}
                   />
                 ))}
               </div>
-              <div className="font-bold text-primary text-sm w-4 text-right">
+              <div className="font-semibold text-teal-500 text-sm w-4 text-right">
                 {nota}
               </div>
             </div>
@@ -583,47 +616,35 @@ function Tela4Resultado({
       </div>
 
       <div className="card p-5 mb-5">
-        <h3 className="text-sm text-primary uppercase tracking-wider font-bold mb-3 pb-1.5 border-b border-accent-light">
+        <h3 className="overline mb-4 pb-2 border-b border-ink-700">
           Mais fortes
         </h3>
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-2 text-sm mb-5">
           {fortes.map((f) => (
-            <li key={f.pilar.id} className="flex justify-between">
+            <li key={f.pilar.id} className="flex justify-between text-paper-50">
               <span>
-                {f.pilar.id}. {f.pilar.nome}
+                <span className="text-paper-400">{f.pilar.id}.</span> {f.pilar.nome}
               </span>
-              <span className="font-bold text-success">{f.nota}</span>
+              <span className="font-semibold text-success-500">{f.nota}</span>
             </li>
           ))}
         </ul>
-        <h3 className="text-sm text-primary uppercase tracking-wider font-bold mt-5 mb-3 pb-1.5 border-b border-accent-light">
+        <h3 className="overline mb-4 pb-2 border-b border-ink-700">
           Com mais espaço pra crescer
         </h3>
-        <ul className="space-y-1 text-sm">
+        <ul className="space-y-2 text-sm">
           {fracos.map((f) => (
-            <li key={f.pilar.id} className="flex justify-between">
+            <li key={f.pilar.id} className="flex justify-between text-paper-50">
               <span>
-                {f.pilar.id}. {f.pilar.nome}
+                <span className="text-paper-400">{f.pilar.id}.</span> {f.pilar.nome}
               </span>
-              <span className="font-bold text-primary">{f.nota}</span>
+              <span className="font-semibold text-teal-500">{f.nota}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="card p-5 border-l-4 border-accent">
-        <div className="text-[11px] tracking-[3px] uppercase text-accent font-bold mb-2">
-          MEU COMPROMISSO
-        </div>
-        <div className="text-base font-bold text-primary mb-1.5">
-          Pilar {compPilar?.id} · {compPilar?.nome}
-        </div>
-        <div className="text-base text-ink leading-relaxed">
-          {resultado.compromisso.acao}
-        </div>
-      </div>
-
-      <p className="text-xs text-muted italic text-center mt-6">
+      <p className="text-xs text-paper-400 text-center mt-8">
         Movimento gera resultado.
       </p>
     </section>
@@ -632,9 +653,5 @@ function Tela4Resultado({
 
 // ============== ERRO ==============
 function ErroBox({ msg }: { msg: string }) {
-  return (
-    <div className="bg-[#fde0e0] border border-[#b00020] text-[#b00020] rounded-lg p-3 mt-3 text-sm">
-      {msg}
-    </div>
-  );
+  return <div className="error-box">{msg}</div>;
 }

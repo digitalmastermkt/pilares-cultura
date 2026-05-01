@@ -34,21 +34,17 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={submit}>
-      <label className="block text-xs text-muted uppercase tracking-wider font-bold mb-2">
+      <label className="block text-xs text-paper-400 mb-2 font-medium">
         Senha
       </label>
       <input
         type="password"
-        className="input-base mb-3"
+        className="input-base mb-4"
         value={pw}
         onChange={(e) => setPw(e.target.value)}
         autoFocus
       />
-      {erro && (
-        <div className="bg-[#fde0e0] text-[#b00020] text-sm rounded p-2 mb-3 border border-[#b00020]">
-          {erro}
-        </div>
-      )}
+      {erro && <div className="error-box mb-4">{erro}</div>}
       <button className="btn-primary" disabled={loading}>
         {loading ? "Aguarde..." : "Entrar"}
       </button>
