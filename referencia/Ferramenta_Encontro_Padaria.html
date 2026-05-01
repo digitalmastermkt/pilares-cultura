@@ -1,0 +1,1092 @@
+<style>
+  :root {
+    --primary: #7B3F00;
+    --primary-dark: #5A2D00;
+    --accent: #D4A574;
+    --accent-light: #F4E4D0;
+    --cream: #FAF3E7;
+    --paper: #FFFCF7;
+    --ink: #2C1810;
+    --muted: #8B7355;
+    --success: #2D6A4F;
+    --shadow: 0 2px 12px rgba(123, 63, 0, 0.08);
+    --shadow-strong: 0 8px 32px rgba(123, 63, 0, 0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    font-family: 'Georgia', 'Cambria', serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(212, 165, 116, 0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(123, 63, 0, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; min-height: 100vh; padding: 20px 16px 60px; }
+
+  .header {
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .header__brand {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-family: 'Helvetica', sans-serif;
+  }
+
+  .header__title {
+    font-size: 26px;
+    color: var(--primary);
+    line-height: 1.2;
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .header__sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--paper);
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .nav__btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .nav__btn--active {
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow);
+  }
+
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen--active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .intro {
+    background: var(--paper);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .intro h2 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .intro p {
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .intro p strong { color: var(--primary); }
+
+  .name-input {
+    background: var(--paper);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .name-input label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+  }
+
+  .name-input input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--accent-light);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s;
+  }
+
+  .name-input input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .pillar {
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .pillar--answered {
+    border-left: 4px solid var(--success);
+  }
+
+  .pillar__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pillar__num {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .pillar__info { flex: 1; }
+
+  .pillar__name {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .pillar__desc {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .scale {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+  }
+
+  .scale__btn {
+    flex: 1;
+    aspect-ratio: 1;
+    background: var(--cream);
+    border: 2px solid var(--accent-light);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .scale__btn:active { transform: scale(0.92); }
+
+  .scale__btn--selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(123, 63, 0, 0.3);
+  }
+
+  .scale__legend {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .progress {
+    position: sticky;
+    top: 0;
+    background: var(--cream);
+    padding: 12px 0;
+    margin: -20px -16px 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+    z-index: 10;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  .progress__bar {
+    height: 6px;
+    background: var(--accent-light);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    transition: width 0.3s;
+  }
+
+  .progress__text {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .submit-section {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: var(--shadow-strong);
+    transition: transform 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled {
+    background: var(--accent-light);
+    color: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .commitment {
+    background: var(--paper);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+
+  .commitment__title {
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .commitment__sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .field-help {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .pillar-select {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .pillar-option {
+    background: var(--cream);
+    border: 2px solid var(--accent-light);
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+  }
+
+  .pillar-option:active { transform: scale(0.99); }
+
+  .pillar-option--selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .action-input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid var(--accent-light);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+  }
+
+  .action-input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+
+  .examples {
+    background: var(--accent-light);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .examples strong { color: var(--primary); }
+  .examples ul { list-style: none; padding: 0; margin-top: 6px; }
+  .examples li { padding-left: 12px; position: relative; margin-top: 4px; }
+  .examples li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .mural-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat {
+    background: var(--paper);
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat__num {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  .stat__label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
+  .mural-section {
+    margin-bottom: 24px;
+  }
+
+  .mural-section h3 {
+    font-size: 14px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  .commitment-card {
+    background: var(--paper);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--accent);
+    animation: slideIn 0.4s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .commitment-card__name {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .commitment-card__pillar {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--primary);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .commitment-card__action {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .ranking {
+    background: var(--paper);
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .ranking__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  .ranking__row:last-child { border-bottom: none; }
+
+  .ranking__name {
+    flex: 1;
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: bold;
+  }
+
+  .ranking__bar {
+    flex: 2;
+    height: 8px;
+    background: var(--accent-light);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .ranking__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  .ranking__count {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: bold;
+    min-width: 28px;
+    text-align: right;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--success);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--success);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: var(--shadow-strong);
+    transition: transform 0.3s;
+    z-index: 100;
+  }
+
+  .toast--show { transform: translateX(-50%) translateY(0); }
+
+  .reset-section {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Tablet/desktop adjustments — useful pra Salatiel projetar a Tela 3 */
+  @media (min-width: 720px) {
+    .app { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+    .pillar-select { grid-template-columns: 1fr 1fr; }
+    .mural-stats { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+
+<div class="app">
+  <header class="header">
+    <div class="header__brand">PADARIA SABOR DAS MASSAS</div>
+    <h1 class="header__title">Pilares + Cultura</h1>
+    <div class="header__sub">Sessão de Aplicação · Master Point Cursos</div>
+  </header>
+
+  <nav class="nav">
+    <button class="nav__btn nav__btn--active" data-screen="diag">1. Diagnóstico</button>
+    <button class="nav__btn" data-screen="comp">2. Compromisso</button>
+    <button class="nav__btn" data-screen="mural">3. Mural</button>
+  </nav>
+
+  <!-- TELA 1: DIAGNÓSTICO -->
+  <section class="screen screen--active" id="diag">
+    <div class="intro">
+      <h2>Como você está em cada pilar?</h2>
+      <p>Para cada um dos 10 pilares, marque <strong>onde você está hoje</strong>: 1 = mal, 5 = sou referência.</p>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px;font-style:italic;">Não tem resposta certa. Só tem resposta sincera. Esse diagnóstico é seu.</p>
+    </div>
+
+    <div class="name-input">
+      <label for="user-name">Seu primeiro nome</label>
+      <input type="text" id="user-name" placeholder="Ex: Maria" maxlength="40" autocomplete="off">
+    </div>
+
+    <div class="progress">
+      <div class="progress__bar"><div class="progress__fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress__text" id="progress-text">0 de 10 respondidos</div>
+    </div>
+
+    <div id="pillars-list"></div>
+
+    <div class="submit-section">
+      <button class="btn-primary" id="next-to-comp" disabled>Avançar para o compromisso →</button>
+    </div>
+  </section>
+
+  <!-- TELA 2: COMPROMISSO -->
+  <section class="screen" id="comp">
+    <div class="commitment">
+      <h2 class="commitment__title">Meu compromisso das próximas 4 semanas</h2>
+      <p class="commitment__sub">Escolha um pilar e escreva uma ação concreta.</p>
+
+      <label class="field-label">1. Qual pilar você vai focar?</label>
+      <p class="field-help">Escolha apenas um. O que mais vai impactar seu trabalho.</p>
+      <div class="pillar-select" id="pillar-select"></div>
+
+      <label class="field-label" for="action-text">2. Qual ação concreta?</label>
+      <p class="field-help">Não vale "ser melhor". Tem que ser específico — o que você VAI fazer.</p>
+      <textarea class="action-input" id="action-text" placeholder="Ex: Vou chegar 10 minutos antes todos os dias da próxima semana." maxlength="280"></textarea>
+
+      <div class="examples">
+        <strong>Exemplos de ação concreta:</strong>
+        <ul>
+          <li>Vou chegar 10 minutos antes todos os dias</li>
+          <li>Vou tirar a primeira hora do dia sem celular</li>
+          <li>Vou ajudar o colega quando vir ele apertado</li>
+          <li>Vou perguntar como vai o cliente antes de cobrar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button class="btn-primary" id="submit-comp" disabled>Enviar meu compromisso</button>
+    </div>
+  </section>
+
+  <!-- TELA 3: MURAL -->
+  <section class="screen" id="mural">
+    <div class="mural-stats">
+      <div class="stat">
+        <div class="stat__num" id="stat-people">0</div>
+        <div class="stat__label">Pessoas</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num" id="stat-commits">0</div>
+        <div class="stat__label">Compromissos</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num" id="stat-avg">—</div>
+        <div class="stat__label">Média geral</div>
+      </div>
+      <div class="stat">
+        <div class="stat__num" id="stat-pillar">—</div>
+        <div class="stat__label">Pilar mais escolhido</div>
+      </div>
+    </div>
+
+    <div class="mural-section">
+      <h3>Pilares mais escolhidos pela equipe</h3>
+      <div class="ranking" id="ranking-pillars"><div class="empty-state">Aguardando compromissos...</div></div>
+    </div>
+
+    <div class="mural-section">
+      <h3>Pilares mais fortes (autoavaliação)</h3>
+      <div class="ranking" id="ranking-strong"><div class="empty-state">Aguardando diagnósticos...</div></div>
+    </div>
+
+    <div class="mural-section">
+      <h3>Pilares com mais espaço pra crescer</h3>
+      <div class="ranking" id="ranking-weak"><div class="empty-state">Aguardando diagnósticos...</div></div>
+    </div>
+
+    <div class="mural-section">
+      <h3>Compromissos da equipe</h3>
+      <div id="commitments-list"><div class="empty-state">Os compromissos aparecem aqui em tempo real.</div></div>
+    </div>
+
+    <div class="reset-section">
+      <button class="btn-reset" id="btn-refresh">↻ Atualizar mural</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Compromisso enviado!</div>
+</div>
+
+<script>
+  // Os 10 pilares — fonte: palestra Pessoas Extraordinárias / Método GPMV
+  const PILARES = [
+    { id: 1, nome: 'Cumprir com o combinado', desc: 'Faço o que prometi, no prazo combinado' },
+    { id: 2, nome: 'Modo 110%', desc: 'Entrego mais do que o mínimo, com vontade' },
+    { id: 3, nome: 'Melhora contínua', desc: 'Estou sempre buscando aprender e melhorar' },
+    { id: 4, nome: 'Contribuir para crescer', desc: 'Ajudo o colega, não fico só no meu' },
+    { id: 5, nome: 'Consistência (5C\u2019s)', desc: 'Começo, continuo, concluo, comemoro e cresço' },
+    { id: 6, nome: 'Entusiasmo + Conhecimento', desc: 'Tenho gosto pelo que faço E sei o que faço' },
+    { id: 7, nome: 'Corpo e mente flexível', desc: 'Cuido da minha saúde e da minha cabeça' },
+    { id: 8, nome: 'Aprender e desaprender', desc: 'Aceito que algumas coisas precisam mudar' },
+    { id: 9, nome: 'Ser exemplo', desc: 'Meu comportamento mostra antes da minha boca falar' },
+    { id: 10, nome: 'Princípios e valores', desc: 'Tenho uma linha que não cruzo, mesmo sob pressão' }
+  ];
+
+  const STORAGE_KEY = 'padaria-pilares-2026';
+  const state = {
+    name: '',
+    diag: {},          // { pilarId: nota }
+    selectedPillar: null,
+    action: '',
+    submitted: false
+  };
+
+  // ==================== INICIALIZAÇÃO ====================
+  function init() {
+    renderPillars();
+    renderPillarSelect();
+    bindNav();
+    bindNameInput();
+    bindActionInput();
+    bindSubmit();
+    bindRefresh();
+    refreshMural();
+  }
+
+  function renderPillars() {
+    const list = document.getElementById('pillars-list');
+    list.innerHTML = PILARES.map(pl => `
+      <div class="pillar" data-pid="${pl.id}">
+        <div class="pillar__head">
+          <div class="pillar__num">${pl.id}</div>
+          <div class="pillar__info">
+            <div class="pillar__name">${pl.nome}</div>
+            <div class="pillar__desc">${pl.desc}</div>
+          </div>
+        </div>
+        <div class="scale">
+          ${[1,2,3,4,5].map(n => `<button class="scale__btn" data-pid="${pl.id}" data-val="${n}">${n}</button>`).join('')}
+        </div>
+        <div class="scale__legend"><span>Mal</span><span>Referência</span></div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('.scale__btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pid = parseInt(btn.dataset.pid);
+        const val = parseInt(btn.dataset.val);
+        state.diag[pid] = val;
+        // Visual update
+        list.querySelectorAll(`.scale__btn[data-pid="${pid}"]`).forEach(b => {
+          b.classList.toggle('scale__btn--selected', parseInt(b.dataset.val) === val);
+        });
+        const card = list.querySelector(`.pillar[data-pid="${pid}"]`);
+        card.classList.add('pillar--answered');
+        updateProgress();
+      });
+    });
+  }
+
+  function renderPillarSelect() {
+    const wrap = document.getElementById('pillar-select');
+    wrap.innerHTML = PILARES.map(pl => `
+      <button class="pillar-option" data-pid="${pl.id}">
+        <strong>${pl.id}.</strong> ${pl.nome}
+      </button>
+    `).join('');
+
+    wrap.querySelectorAll('.pillar-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedPillar = parseInt(btn.dataset.pid);
+        wrap.querySelectorAll('.pillar-option').forEach(b => {
+          b.classList.toggle('pillar-option--selected', parseInt(b.dataset.pid) === state.selectedPillar);
+        });
+        validateCompForm();
+      });
+    });
+  }
+
+  function bindNav() {
+    document.querySelectorAll('.nav__btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.screen;
+        document.querySelectorAll('.nav__btn').forEach(b => b.classList.toggle('nav__btn--active', b === btn));
+        document.querySelectorAll('.screen').forEach(s => s.classList.toggle('screen--active', s.id === target));
+        if (target === 'mural') refreshMural();
+      });
+    });
+
+    document.getElementById('next-to-comp').addEventListener('click', () => {
+      saveDiag();
+      goTo('comp');
+    });
+  }
+
+  function goTo(target) {
+    document.querySelectorAll('.nav__btn').forEach(b => b.classList.toggle('nav__btn--active', b.dataset.screen === target));
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('screen--active', s.id === target));
+    if (target === 'mural') refreshMural();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function bindNameInput() {
+    document.getElementById('user-name').addEventListener('input', e => {
+      state.name = e.target.value.trim();
+      updateProgress();
+    });
+  }
+
+  function bindActionInput() {
+    document.getElementById('action-text').addEventListener('input', e => {
+      state.action = e.target.value.trim();
+      validateCompForm();
+    });
+  }
+
+  function bindSubmit() {
+    document.getElementById('submit-comp').addEventListener('click', submitCommitment);
+  }
+
+  function bindRefresh() {
+    document.getElementById('btn-refresh').addEventListener('click', refreshMural);
+  }
+
+  // ==================== DIAGNÓSTICO ====================
+  function updateProgress() {
+    const count = Object.keys(state.diag).length;
+    const pct = (count / 10) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-text').textContent = `${count} de 10 respondidos`;
+    const btn = document.getElementById('next-to-comp');
+    btn.disabled = !(count === 10 && state.name.length > 0);
+    if (count === 10 && state.name.length > 0) {
+      btn.textContent = 'Avançar para o compromisso →';
+    } else if (count < 10) {
+      btn.textContent = `Faltam ${10 - count} pilares`;
+    } else {
+      btn.textContent = 'Digite seu nome acima';
+    }
+  }
+
+  function validateCompForm() {
+    const ok = state.selectedPillar && state.action.length >= 10;
+    document.getElementById('submit-comp').disabled = !ok;
+  }
+
+  // ==================== PERSISTÊNCIA ====================
+  async function loadAll() {
+    try {
+      const r = await window.storage.get(STORAGE_KEY, true);
+      if (r && r.value) return JSON.parse(r.value);
+    } catch(e) { /* primeira vez, sem dados */ }
+    return { diags: [], commits: [] };
+  }
+
+  async function saveAll(data) {
+    try {
+      await window.storage.set(STORAGE_KEY, JSON.stringify(data), true);
+    } catch(e) {
+      console.error('Falha ao salvar:', e);
+    }
+  }
+
+  async function saveDiag() {
+    if (!state.name || Object.keys(state.diag).length !== 10) return;
+    const data = await loadAll();
+    // Substitui se já existe pra mesmo nome (caso alguém refaça)
+    data.diags = data.diags.filter(d => d.name.toLowerCase() !== state.name.toLowerCase());
+    data.diags.push({
+      name: state.name,
+      diag: { ...state.diag },
+      ts: Date.now()
+    });
+    await saveAll(data);
+  }
+
+  async function submitCommitment() {
+    if (state.submitted) return;
+    if (!state.selectedPillar || state.action.length < 10) return;
+    if (!state.name) {
+      alert('Volte na tela 1 e digite seu nome.');
+      goTo('diag');
+      return;
+    }
+
+    const data = await loadAll();
+    data.commits = data.commits.filter(c => c.name.toLowerCase() !== state.name.toLowerCase());
+    data.commits.push({
+      name: state.name,
+      pillarId: state.selectedPillar,
+      pillarName: PILARES.find(p => p.id === state.selectedPillar).nome,
+      action: state.action,
+      ts: Date.now()
+    });
+    await saveAll(data);
+    state.submitted = true;
+
+    showToast('Compromisso enviado! 🎉');
+    setTimeout(() => goTo('mural'), 800);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('toast--show');
+    setTimeout(() => t.classList.remove('toast--show'), 2200);
+  }
+
+  // ==================== MURAL ====================
+  async function refreshMural() {
+    const data = await loadAll();
+
+    // Estatísticas
+    const people = new Set([...data.diags.map(d => d.name.toLowerCase()), ...data.commits.map(c => c.name.toLowerCase())]);
+    document.getElementById('stat-people').textContent = people.size;
+    document.getElementById('stat-commits').textContent = data.commits.length;
+
+    // Média geral (média de todas as notas de todos os diagnósticos)
+    if (data.diags.length > 0) {
+      const all = data.diags.flatMap(d => Object.values(d.diag));
+      const avg = (all.reduce((a,b) => a+b, 0) / all.length).toFixed(1);
+      document.getElementById('stat-avg').textContent = avg;
+    } else {
+      document.getElementById('stat-avg').textContent = '—';
+    }
+
+    // Pilar mais escolhido
+    if (data.commits.length > 0) {
+      const counts = {};
+      data.commits.forEach(c => { counts[c.pillarId] = (counts[c.pillarId] || 0) + 1; });
+      const top = Object.entries(counts).sort((a,b) => b[1] - a[1])[0];
+      document.getElementById('stat-pillar').textContent = '#' + top[0];
+    } else {
+      document.getElementById('stat-pillar').textContent = '—';
+    }
+
+    renderRankingPillars(data);
+    renderRankingDiag(data);
+    renderCommitments(data);
+  }
+
+  function renderRankingPillars(data) {
+    const wrap = document.getElementById('ranking-pillars');
+    if (data.commits.length === 0) {
+      wrap.innerHTML = '<div class="empty-state">Aguardando compromissos...</div>';
+      return;
+    }
+    const counts = {};
+    data.commits.forEach(c => { counts[c.pillarId] = (counts[c.pillarId] || 0) + 1; });
+    const max = Math.max(...Object.values(counts));
+    const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+
+    wrap.innerHTML = sorted.map(([pid, n]) => {
+      const pl = PILARES.find(p => p.id === parseInt(pid));
+      const pct = (n / max) * 100;
+      return `
+        <div class="ranking__row">
+          <div class="ranking__name">${pl.id}. ${pl.nome}</div>
+          <div class="ranking__bar"><div class="ranking__fill" style="width:${pct}%"></div></div>
+          <div class="ranking__count">${n}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderRankingDiag(data) {
+    const strongWrap = document.getElementById('ranking-strong');
+    const weakWrap = document.getElementById('ranking-weak');
+
+    if (data.diags.length === 0) {
+      strongWrap.innerHTML = '<div class="empty-state">Aguardando diagnósticos...</div>';
+      weakWrap.innerHTML = '<div class="empty-state">Aguardando diagnósticos...</div>';
+      return;
+    }
+
+    const sums = {}, counts = {};
+    data.diags.forEach(d => {
+      Object.entries(d.diag).forEach(([pid, val]) => {
+        sums[pid] = (sums[pid] || 0) + val;
+        counts[pid] = (counts[pid] || 0) + 1;
+      });
+    });
+    const avgs = Object.keys(sums).map(pid => ({
+      pid: parseInt(pid),
+      avg: sums[pid] / counts[pid]
+    }));
+
+    const strong = [...avgs].sort((a,b) => b.avg - a.avg).slice(0, 5);
+    const weak = [...avgs].sort((a,b) => a.avg - b.avg).slice(0, 5);
+
+    strongWrap.innerHTML = strong.map(({pid, avg}) => {
+      const pl = PILARES.find(p => p.id === pid);
+      const pct = (avg / 5) * 100;
+      return `
+        <div class="ranking__row">
+          <div class="ranking__name">${pl.id}. ${pl.nome}</div>
+          <div class="ranking__bar"><div class="ranking__fill" style="width:${pct}%"></div></div>
+          <div class="ranking__count">${avg.toFixed(1)}</div>
+        </div>
+      `;
+    }).join('');
+
+    weakWrap.innerHTML = weak.map(({pid, avg}) => {
+      const pl = PILARES.find(p => p.id === pid);
+      const pct = (avg / 5) * 100;
+      return `
+        <div class="ranking__row">
+          <div class="ranking__name">${pl.id}. ${pl.nome}</div>
+          <div class="ranking__bar"><div class="ranking__fill" style="width:${pct}%"></div></div>
+          <div class="ranking__count">${avg.toFixed(1)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCommitments(data) {
+    const wrap = document.getElementById('commitments-list');
+    if (data.commits.length === 0) {
+      wrap.innerHTML = '<div class="empty-state">Os compromissos aparecem aqui em tempo real.</div>';
+      return;
+    }
+    // Ordem decrescente: mais recente primeiro
+    const sorted = [...data.commits].sort((a,b) => b.ts - a.ts);
+    wrap.innerHTML = sorted.map(c => `
+      <div class="commitment-card">
+        <div class="commitment-card__name">${escapeHtml(c.name)}</div>
+        <span class="commitment-card__pillar">Pilar ${c.pillarId} · ${escapeHtml(c.pillarName)}</span>
+        <div class="commitment-card__action">${escapeHtml(c.action)}</div>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(s) {
+    const div = document.createElement('div');
+    div.textContent = s;
+    return div.innerHTML;
+  }
+
+  init();
+</script>
